@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pocket Wisdom · 동물의 숲 명언집</title>
+    <script>
+      (function () {
+        var saved = localStorage.getItem("pocket-wisdom-theme");
+        if (saved === "dark") document.documentElement.dataset.theme = "dark";
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="island" id="island" data-scene="office">
+      <div class="scene-bg" aria-hidden="true">
+        <div class="scene-bg__layer scene-bg__sky"></div>
+        <div class="scene-bg__layer scene-bg__land"></div>
+        <div class="scene-bg__layer scene-bg__floor"></div>
+        <div class="scene-bg__stars"></div>
+      </div>
+
+      <div class="ac-decor" aria-hidden="true">
+        <span class="ac-leaf ac-leaf--1"></span>
+        <span class="ac-leaf ac-leaf--2"></span>
+        <span class="ac-leaf ac-leaf--3"></span>
+      </div>
+
+      <header class="top-bar">
+        <div class="app-brand">
+          <svg class="nook-leaf" viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M16 2C10 8 6 14 8 22c2 6 8 8 8 8s6-2 8-8c2-8-2-14-8-20z"
+            />
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              d="M16 6v18M12 14l4-4 4 4"
+              opacity="0.5"
+            />
+          </svg>
+          <div class="app-brand__text">
+            <h1>Pocket Wisdom</h1>
+            <p class="app-brand__sub">동물의 숲 명언집</p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="btn-theme"
+          class="theme-toggle"
+          aria-label="다크 모드로 전환"
+          title="테마 전환"
+        >
+          <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀️</span>
+          <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">🌙</span>
+        </button>
+      </header>
+
+      <div class="island-hero" aria-hidden="true">
+        <img
+          class="island-hero__img"
+          src="assets/BackRFF2.jpg"
+          alt=""
+          width="1080"
+          height="1920"
+          decoding="async"
+          fetchpriority="high"
+        />
+        <div class="island-hero__scrim"></div>
+      </div>
+
+      <section class="dialogue-dock">
+        <p id="dialogue-hint" class="dialogue-hint"></p>
+
+        <article
+          id="quote-panel"
+          class="dialogue"
+          aria-live="polite"
+          aria-atomic="true"
+          data-variant="raymond"
+        >
+          <span id="quote-character" class="name-tag"></span>
+
+          <div class="dialogue__box">
+            <p id="quote-text" class="dialogue__quote"></p>
+            <p id="quote-animation" class="dialogue__work"></p>
+
+            <button
+              type="button"
+              id="btn-find"
+              class="dialogue__next dialogue__next--triangle"
+              aria-label="다른 명언 보기"
+            >
+              <span class="next-mark" aria-hidden="true"></span>
+            </button>
+          </div>
+        </article>
+
+        <footer class="credit">
+          <span class="credit__bell" aria-hidden="true">🔔</span>
+          Developer: HJ
+        </footer>
+      </section>
+    </div>
+
+    <script src="js/quotes.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
